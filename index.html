@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Tabs — A Fresh GIF or Clip on Every New Chrome Tab</title>
+  <meta name="description" content="Turn every boring Chrome New Tab into a fresh GIF or video clip. Choose Soccer Highlights, Funny, Oddly Satisfying, Pets, Nature, or any subreddit. Zero permissions, Work Mode & instant sharing.">
+  <meta property="og:title" content="Animated Tabs — A Fresh Clip on Every New Tab">
+  <meta property="og:description" content="Watch this clip & get a fresh GIF or highlight every time you open a new Chrome tab. Free & zero permissions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://albertomontagnese.github.io/animated-tabs-site/">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070911;
+      --surface: rgba(17, 22, 37, 0.78);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.2), transparent 44%),
+        radial-gradient(circle at 85% 18%, rgba(236, 72, 153, 0.17), transparent 44%),
+        #070911;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 9, 17, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #a855f7 55%, #ec4899);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(168, 85, 247, 0.38);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .cta-btn.lg { padding: 13px 24px; font-size: 15.5px; }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 30px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: #e9d5ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Live Demo / Shared Clip Theater */
+    .theater {
+      margin: 28px auto 52px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
+    }
+    .topic-strip {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .topic-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .topic-pill.active {
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      border-color: transparent;
+      color: #fff;
+    }
+    .stage {
+      width: 100%;
+      height: min(56vh, 480px);
+      border-radius: 16px;
+      background: #05070e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .stage img,
+    .stage video {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .clip-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      flex: 1;
+      min-width: 220px;
+    }
+    .clip-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stage-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card .icon { font-size: 24px; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+      color: #64748b;
+      font-size: 13px;
+    }
+    footer a { color: #a78bfa; text-decoration: none; margin: 0 8px; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Animated Tabs">
+        <span>Animated Tabs</span>
+      </a>
+      <div class="nav-links">
+        <a href="./privacy/">Privacy</a>
+        <a href="./support/">Support</a>
+        <a class="cta-btn" href="https://chromewebstore.google.com/detail/animated-tabs/pmacpeeeicjindjaafnlffdkalpkpbfd" target="_blank" rel="noopener">
+          Add to Chrome — Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="hero-eyebrow">✨ Chrome Extension · Zero Permissions · 100% Free</div>
+      <h1 id="hero-title">Every New Tab, a Fresh <span class="grad">GIF or Highlight</span></h1>
+      <p class="lead" id="hero-lead">
+        Pick your vibe — Soccer Highlights, Funny Memes, Oddly Satisfying, Cute Pets, Wild Nature, or any custom subreddit. One-click Work Mode when the boss walks by.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-btn lg" href="https://chromewebstore.google.com/detail/animated-tabs/pmacpeeeicjindjaafnlffdkalpkpbfd" target="_blank" rel="noopener">
+          🚀 Install Animated Tabs for Chrome
+        </a>
+        <button class="ghost-btn" id="try-random-btn">🎲 Try Another Clip</button>
+      </div>
+    </section>
+
+    <section class="theater">
+      <div class="topic-strip" id="topic-strip"></div>
+      <div class="stage" id="stage">
+        <span style="color:#94a3b8;">Loading live clip...</span>
+      </div>
+      <div class="stage-bar">
+        <div>
+          <div class="clip-title" id="clip-title">Loading...</div>
+          <div class="clip-sub" id="clip-sub">Powered by Animated Tabs</div>
+        </div>
+        <div class="stage-controls">
+          <button class="ghost-btn" id="copy-link-btn">🔗 Copy Link</button>
+          <button class="ghost-btn" id="next-clip-btn">Next Clip →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="icon">⚽</div>
+        <h3>Curated Topics + Custom r/...</h3>
+        <p>Switch effortlessly between Funny & Memes, Soccer Highlights, Better Every Loop, Oddly Satisfying, Cute Pets, Wild Nature, or add any SFW subreddit.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>Full Work Mode Suite (Boss Key)</h3>
+        <p>Press <strong>W</strong> anytime to switch to a scenic Reddit wallpaper (r/EarthPorn &amp; r/SpacePorn), live clock, Pomodoro focus timer, Tasks, Scratchpad Notes, and Quick Links.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Built for Instant Sharing</h3>
+        <p>Found a banger clip? Copy a share link in one click so friends can watch it right here — no account or login needed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Zero Chrome Permissions</h3>
+        <p>No browsing history access, no tracking, no sign-up. Your favorites, custom topics, and daily streak stay 100% local in your browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built by <a href="https://justbuild.site/">justbuild.site</a></span> ·
+    <a href="./privacy/">Privacy Policy</a> ·
+    <a href="./support/">Support</a>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const TOPICS = [
+        { id: "funny", label: "😂 Funny & Memes", subs: ["funnyvideos", "gifs"] },
+        { id: "soccer", label: "⚽ Soccer Highlights", subs: ["classicsoccer", "EkstraklasaBoners"] },
+        { id: "loops", label: "🔁 Better Every Loop", subs: ["bettereveryloop", "unexpected"] },
+        { id: "satisfying", label: "✨ Oddly Satisfying", subs: ["oddlysatisfying", "nextfuckinglevel"] },
+        { id: "pets", label: "🐾 Cute Pets", subs: ["animalsbeingderps", "cats", "wholesomegifs"] },
+        { id: "nature", label: "🌍 Wild Nature", subs: ["natureisfuckinglit", "damnthatsinteresting"] },
+      ];
+
+      const stage = document.getElementById("stage");
+      const clipTitle = document.getElementById("clip-title");
+      const clipSub = document.getElementById("clip-sub");
+      const topicStrip = document.getElementById("topic-strip");
+      const nextBtn = document.getElementById("next-clip-btn");
+      const tryRandomBtn = document.getElementById("try-random-btn");
+      const copyBtn = document.getElementById("copy-link-btn");
+      const heroEyebrow = document.getElementById("hero-eyebrow");
+      const toastEl = document.getElementById("toast");
+
+      const params = new URLSearchParams(window.location.search);
+      const sharedId = params.get("id");
+      const sharedMedia = params.get("media");
+      const sharedTitle = params.get("title");
+      let activeTopic = params.get("topic") || "funny";
+      if (!TOPICS.some((t) => t.id === activeTopic)) activeTopic = "funny";
+
+      let clips = [];
+      let idx = -1;
+      let currentClip = null;
+      let toastTimer = null;
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function normalize(p) {
+        if (!p || p.over_18 || p.spoiler) return null;
+        const rv = p?.media?.reddit_video || p?.secure_media?.reddit_video;
+        let url = rv?.fallback_url?.replace(/&amp;/g, "&") || null;
+        let type = url ? "video" : null;
+        if (!url && typeof p.url === "string") {
+          const clean = p.url.replace(/&amp;/g, "&");
+          const lower = clean.split("?")[0].toLowerCase();
+          if (lower.endsWith(".mp4") || lower.endsWith(".webm")) { url = clean; type = "video"; }
+          else if (lower.endsWith(".gifv")) { url = clean.replace(/\.gifv(\?.*)?$/i, ".mp4"); type = "video"; }
+          else if (lower.endsWith(".gif")) { url = clean; type = "gif"; }
+        }
+        if (!url) return null;
+        return { id: p.id, title: p.title || "Animated Clip", subreddit: p.subreddit || "gifs", url, type };
+      }
+
+      function renderClip(clip) {
+        currentClip = clip;
+        stage.innerHTML = "";
+        clipTitle.textContent = clip.title;
+        clipSub.textContent = `r/${clip.subreddit} · Shared via Animated Tabs`;
+        if (clip.type === "video") {
+          const v = document.createElement("video");
+          v.src = clip.url;
+          v.autoplay = true;
+          v.loop = true;
+          v.muted = true;
+          v.playsInline = true;
+          v.controls = true;
+          stage.appendChild(v);
+        } else {
+          const img = document.createElement("img");
+          img.src = clip.url;
+          img.alt = clip.title;
+          stage.appendChild(img);
+        }
+      }
+
+      function renderTopics() {
+        topicStrip.innerHTML = "";
+        TOPICS.forEach((t) => {
+          const b = document.createElement("button");
+          b.className = `topic-pill${t.id === activeTopic ? " active" : ""}`;
+          b.textContent = t.label;
+          b.addEventListener("click", () => loadTopic(t.id));
+          topicStrip.appendChild(b);
+        });
+      }
+
+      async function loadTopic(topicId) {
+        activeTopic = topicId;
+        renderTopics();
+        stage.innerHTML = '<span style="color:#94a3b8;">Loading fresh clips...</span>';
+        const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
+        const all = await Promise.all(
+          topic.subs.map((s) =>
+            fetch(`https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(s)}&limit=30&sort=desc`)
+              .then((r) => r.json())
+              .then((j) => (j.data || []).map(normalize).filter(Boolean))
+              .catch(() => [])
+          )
+        );
+        clips = all.flat().sort(() => Math.random() - 0.5);
+        idx = -1;
+        showNext();
+      }
+
+      function showNext() {
+        if (!clips.length) {
+          loadTopic(activeTopic);
+          return;
+        }
+        idx = (idx + 1) % clips.length;
+        renderClip(clips[idx]);
+      }
+
+      nextBtn.addEventListener("click", showNext);
+      tryRandomBtn.addEventListener("click", showNext);
+      copyBtn.addEventListener("click", async () => {
+        if (!currentClip) return;
+        const shareUrl = currentClip.id
+          ? `https://albertomontagnese.github.io/animated-tabs-site/?id=${encodeURIComponent(currentClip.id)}&topic=${encodeURIComponent(activeTopic)}`
+          : window.location.href;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          toast("Share link copied! 🔗");
+        } catch {
+          toast(shareUrl);
+        }
+      });
+
+      renderTopics();
+
+      (async () => {
+        if (sharedId) {
+          heroEyebrow.textContent = "🎬 Someone shared this Animated Tab clip with you!";
+          try {
+            const res = await fetch(`https://arctic-shift.photon-reddit.com/api/posts/ids?ids=${encodeURIComponent(sharedId)}`);
+            const json = await res.json();
+            const clip = normalize(json?.data?.[0]);
+            if (clip) {
+              renderClip(clip);
+              return;
+            }
+          } catch {}
+        } else if (sharedMedia) {
+          heroEyebrow.textContent = "🎬 Someone shared this Animated Tab clip with you!";
+          const isGif = sharedMedia.toLowerCase().includes(".gif");
+          renderClip({ id: "", title: sharedTitle || "Shared Clip", subreddit: "gifs", url: sharedMedia, type: isGif ? "gif" : "video" });
+          return;
+        }
+        loadTopic(activeTopic);
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="52%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="tabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#F1F5F9" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle background -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- Subtle inner gloss -->
+  <rect x="8" y="8" width="112" height="56" rx="24" fill="#FFFFFF" opacity="0.12"/>
+  <!-- Browser window / tab silhouette -->
+  <path d="M24 38 C24 32 28 28 34 28 L56 28 C61 28 64 31 67 36 L70 40 L94 40 C100 40 104 44 104 50 L104 92 C104 98 100 102 94 102 L34 102 C28 102 24 98 24 92 Z" fill="url(#tabGrad)"/>
+  <!-- Tab accent dot -->
+  <circle cx="38" cy="36" r="3" fill="#EC4899"/>
+  <circle cx="48" cy="36" r="3" fill="#A855F7"/>
+  <!-- Play triangle -->
+  <path d="M55 56 L82 71 L55 86 Z" fill="url(#playGrad)" stroke="url(#playGrad)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sparkle top-right -->
+  <path d="M98 20 L100.5 26.5 L107 29 L100.5 31.5 L98 38 L95.5 31.5 L89 29 L95.5 26.5 Z" fill="#FDE047"/>
+</svg>
